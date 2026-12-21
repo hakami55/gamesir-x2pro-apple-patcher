@@ -19,7 +19,7 @@ public class MainActivity extends Activity {
     private final Handler handler=new Handler(Looper.getMainLooper());
     private TextView status,details;
     private ProgressBar progress;
-    private Button check,upgrade,install,restore,save;
+    private Button rear,check,upgrade,install,restore,save;
     private EditText testDevice,testOs;
     private Spinner testResult;
     private UsbManager manager;
@@ -47,6 +47,8 @@ public class MainActivity extends Activity {
         status=text(UpdateService.status,18,navy,true);connection.addView(status);
         progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progress.setMax(100);connection.addView(progress,new LinearLayout.LayoutParams(-1,dp(12)));
         check=button("Check Controller",connection,true);check.setOnClickListener(v->request(UpdateService.CHECK));
+        rear=button("Configure rear buttons",connection,false);
+        rear.setOnClickListener(v->startActivity(new Intent(this,RearButtonsActivity.class)));
         details=text(UpdateService.profileDetails,13,muted,false);connection.addView(details);
 
         LinearLayout update=card(root);update.addView(text("2  INSTALL OR RESTORE",12,teal,true));
@@ -80,7 +82,7 @@ public class MainActivity extends Activity {
     private void space(LinearLayout root,int amount){Space s=new Space(this);root.addView(s,new LinearLayout.LayoutParams(1,dp(amount)));}
     private LinearLayout card(LinearLayout root){LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);c.setPadding(dp(16),dp(13),dp(16),dp(14));GradientDrawable b=new GradientDrawable();b.setColor(Color.WHITE);b.setCornerRadius(dp(14));b.setStroke(dp(1),Color.rgb(219,227,232));c.setBackground(b);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(14);root.addView(c,p);return c;}
     private Button button(String s,LinearLayout root,boolean filled){Button b=new Button(this);b.setText(s);b.setAllCaps(false);b.setTextSize(16);b.setMinHeight(dp(52));b.setTextColor(filled?Color.WHITE:navy);GradientDrawable d=new GradientDrawable();d.setColor(filled?teal:Color.rgb(233,241,244));d.setCornerRadius(dp(8));b.setBackground(d);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,dp(52));p.topMargin=dp(9);p.bottomMargin=dp(5);root.addView(b,p);return b;}
-    private void render(){boolean busy=UpdateService.busy.get();status.setText(UpdateService.status);details.setText(UpdateService.profileDetails);progress.setIndeterminate(busy&&UpdateService.progress<0);progress.setProgress(Math.max(0,UpdateService.progress));check.setEnabled(!busy&&pendingAction==null);boolean ready=!busy&&pendingAction==null&&UpdateService.checked;upgrade.setEnabled(ready&&UpdateService.upgradeReady);install.setEnabled(ready&&UpdateService.patchReady);restore.setEnabled(ready&&UpdateService.patchReady);save.setEnabled(!busy);getWindow().setFlags(busy?WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON:0,WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);}
+    private void render(){boolean busy=UpdateService.busy.get();status.setText(UpdateService.status);details.setText(UpdateService.profileDetails);progress.setIndeterminate(busy&&UpdateService.progress<0);progress.setProgress(Math.max(0,UpdateService.progress));rear.setEnabled(!busy&&pendingAction==null);check.setEnabled(!busy&&pendingAction==null);boolean ready=!busy&&pendingAction==null&&UpdateService.checked;upgrade.setEnabled(ready&&UpdateService.upgradeReady);install.setEnabled(ready&&UpdateService.patchReady);restore.setEnabled(ready&&UpdateService.patchReady);save.setEnabled(!busy);getWindow().setFlags(busy?WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON:0,WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);}
     private void confirm(String action){
         if(UpdateService.busy.get())return;
         if(UpdateService.UPGRADE.equals(action)) {
