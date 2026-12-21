@@ -11,7 +11,7 @@ public class ProtocolTest {
     final byte[] main=Protocol.unhex("c90b1acf00f4a800020a011881e6070904003164");
     final byte[] slave=Protocol.unhex("209f8103"),mode=Protocol.unhex("0903");
 
-    @Test public void realFixturesMatchPinnedHashesAndOnly29AllowedDifferences() throws Exception {Protocol.validatePair(image(false),image(true));}
+    @Test public void realFixturesMatchPinnedHashesAndOnly102AllowedDifferences() throws Exception {Protocol.validatePair(image(false),image(true));}
     @Test public void actualCapturedVersionPacketIsSupported() throws Exception {assertEquals(3,Protocol.validateVersions(main,slave,mode));}
     @Test public void rejectsWrongHardwareMainSlaveAndMode() throws Exception {
         for(int offset:new int[]{0,7,8,11,12}){byte[] m=main.clone();m[offset]^=1;assertThrows(IOException.class,()->Protocol.validateVersions(m,slave,mode));}

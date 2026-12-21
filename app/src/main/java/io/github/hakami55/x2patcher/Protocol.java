@@ -10,7 +10,7 @@ public final class Protocol {
     public static final int SIZE = 33388;
     public static final int BLOCK = 60;
     public static final String STOCK_SHA = "5ff4c283062edb95c63ff1fa8f0cb2a90568089cc464ce08b803558c6b76567a";
-    public static final String PATCH_SHA = "f48477d9abb2a1db369b66103b46533060bf01d0b0c7262758cb7b5756e7da18";
+    public static final String PATCH_SHA = "0e247df86413802485b18e3014eb012745d07983cdfc9ec795181df33701b206";
     public static final byte[] VENDOR_REPORT = unhex("0600ff0900a101150025ff750895400900810209009102c0");
 
     public interface Transport { byte[] exchange(byte[] command, int timeoutMillis) throws Exception; }
@@ -49,12 +49,12 @@ public final class Protocol {
         validateImage(stock,false); validateImage(patch,true);
         int count=0;
         for (int i=0;i<SIZE;i++) if(stock[i]!=patch[i]) {
-            boolean allowed=i==0x6536 || (i>=0x653a && i<=0x653f)
-                || i==0x64a8 || i==0x64ae || (i>=0x64b1 && i<=0x64ca);
+            boolean allowed=i==0x6536 || (i>=0x653a && i<=0x653d) || i==0x653f
+                || (i>=0x64a5 && i<=0x6504);
             if(!allowed) throw new IOException("Patch changes an unexpected address.");
             count++;
         }
-        if(count!=29) throw new IOException("Patch difference count is not 29.");
+        if(count!=102) throw new IOException("Patch difference count is not 102.");
     }
     public static int validateVersions(byte[] main, byte[] slave, byte[] mode) throws IOException {
         Profile profile=inspectVersions(main,slave,mode);
