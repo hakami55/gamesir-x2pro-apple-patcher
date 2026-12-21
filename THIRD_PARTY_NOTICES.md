@@ -10,7 +10,7 @@ Original archive member SHA-256: `8c723ca91ec7706e283b48c0133b1b175273f2ac92ec26
 
 Transport representation SHA-256: `5ff4c283062edb95c63ff1fa8f0cb2a90568089cc464ce08b803558c6b76567a`.
 
-`patched-main.bin` differs from that transport representation at the 29 locations listed in `docs/patch-delta.json`. SHA-256: `f48477d9abb2a1db369b66103b46533060bf01d0b0c7262758cb7b5756e7da18`.
+`patched-main.bin` differs from that transport representation at the 102 locations listed in `docs/patch-delta.json`. SHA-256: `0e247df86413802485b18e3014eb012745d07983cdfc9ec795181df33701b206`.
 
 The two 84-byte `*-usb.bin` assets are expected device/configuration descriptor fixtures from the corresponding images. They guard the selected USB interface.
 

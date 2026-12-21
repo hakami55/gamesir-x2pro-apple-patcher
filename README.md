@@ -16,6 +16,7 @@ An experimental Android app to install the Apple compatibility patch or restore 
 
 | Device | Reported result |
 | --- | --- |
+| iPhone Air, iOS 27.0 | [Local build with input fixes](docs/APPLE-INPUTS.md). Capture becomes a mappable button. |
 | iPhone 15 Pro Max | Works |
 | iPhone 17 Pro | Works |
 | iPhone 16 / 16 Plus / 16 Pro | Does not work |
